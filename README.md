@@ -1,0 +1,61 @@
+# CS5487 Course Project — Handwritten Digit Classification (`digits4000`)
+
+Consolidated repository for the CS5487 group project investigating feature representations (784-dim raw pixels vs. PCA) and classifier complexity (1-NN, Linear SVM, RBF-SVM).
+
+## Project Structure
+
+```text
+ML_group/
+├── README.md                          # Project overview and usage guide
+├── requirements.txt                   # Python dependencies
+├── digits4000.zip                     # Course-provided MNIST subset (4,000 x 784)
+├── digits4000_txt.zip                 # Text export of digits4000
+├── CS5487_Project_Proposal.docx       # Approved project proposal
+├── PA-3-courseproject.pdf             # Assignment specification
+├── src/
+│   ├── data_utils.py                  # Shared data loader & column-major image helper (for A, B, C)
+│   ├── part_b_svm_kernels.py          # Member B: 784-dim Linear SVM vs RBF-SVM experiments & plots
+│   ├── build_part_b_docx.py           # Generates Word report section for Member B
+│   ├── part_a_baseline_eval.py        # [Slot for Member A: 1-NN baseline & cross-model summary]
+│   └── part_c_pca_rbf.py              # [Slot for Member C: PCA (30/60/100/150) + RBF-SVM]
+├── results/
+│   └── part_b/                        # Member B CSV/JSON outputs & 300-DPI figures
+│       ├── summary_metrics.json
+│       ├── summary_table.csv
+│       ├── linear_svm_cv_results.csv
+│       ├── rbf_svm_cv_results.csv
+│       ├── ova_ablation_results.csv
+│       ├── per_class_accuracy.csv
+│       ├── test_predictions_trial1.csv
+│       ├── test_predictions_trial2.csv
+│       ├── rbf_784_reference_for_C.json
+│       └── figures/
+└── docs/
+    ├── Part_B_Report_Section_EN.md    # English report section (for Member A's final integration)
+    ├── Part_B_Report_Section_EN.docx  # Formatted Word chapter with embedded tables & figures
+    └── Part_B_Handoff_CN.md           # Chinese team handoff summary for Members A and C
+```
+
+## Setup & Reproducibility
+
+1. Install Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Run Member B's complete kernel comparison pipeline (loads `digits4000.zip` directly without manual extraction):
+   ```bash
+   python src/part_b_svm_kernels.py
+   ```
+3. Build Member B's formatted Word document (requires outputs from step 2):
+   ```bash
+   python src/build_part_b_docx.py
+   ```
+
+## Shared Data Interface (`src/data_utils.py`)
+
+Members A and C can import `load_digits4000`, `get_trial_split`, and `vec_to_image` from `src/data_utils.py` so every team member uses identical `[0, 1]` scaling, 0-based trial splits (`Trial 1` / `Trial 2`), and Fortran-order `(28, 28)` image reshaping.
+
+## Third-Party Libraries Acknowledgment
+
+- **LIBSVM** (Chang & Lin, 2011) via **scikit-learn** (`sklearn.svm.SVC`, Pedregosa et al., 2011).
+- Standard scientific Python stack: `numpy`, `scipy`, `pandas`, `matplotlib`, `python-docx`.

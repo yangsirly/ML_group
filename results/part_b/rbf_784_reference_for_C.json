@@ -1,0 +1,34 @@
+{
+  "description": "784-dim unreduced RBF-SVM reference metrics for Member C's PCA comparison plot",
+  "feature_dim": 784,
+  "pixel_scaling": "[0, 1] (X / 255.0)",
+  "scaling_time_sec": 0.004368899972178042,
+  "trial_1": {
+    "best_C": 3.0,
+    "best_gamma": 0.03,
+    "cv_acc_mean": 0.9404989697343521,
+    "test_acc": 0.952,
+    "n_sv_total": 1532,
+    "train_time_mean_sec": 0.4517303999979049,
+    "pred_time_mean_sec": 0.8297816200181842,
+    "cv_wall_time_sec": 96.553590000025,
+    "cv_single_core_time_sec": 704.8333718002541
+  },
+  "trial_2": {
+    "best_C": 3.0,
+    "best_gamma": 0.03,
+    "cv_acc_mean": 0.9419944682313498,
+    "test_acc": 0.9475,
+    "n_sv_total": 1512,
+    "train_time_mean_sec": 0.43242895998992026,
+    "pred_time_mean_sec": 0.8591374199837446,
+    "cv_wall_time_sec": 97.37142189999577,
+    "cv_single_core_time_sec": 726.8911217992427
+  },
+  "mean_test_acc": 0.94975,
+  "std_test_acc_ddof1": 0.0031819805153394274,
+  "mean_train_time_sec": 0.44207967999391257,
+  "mean_pred_time_sec": 0.8444595200009644,
+  "mean_n_sv": 1522.0,
+  "timing_note": "Timings measured on Member B's CPU; Member C can re-run part_b_svm_kernels.py on C's machine if strict same-hardware timing is needed."
+}
