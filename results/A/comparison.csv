@@ -1,0 +1,4 @@
+model,trial1_dim,trial2_dim,trial1_acc,trial2_acc,mean_acc,sample_std,delta_vs_course_pp,source
+knn1_course,784,784,0.9135,0.9185,0.916,0.0035,0.0,"CS5487 PA-3, section 2"
+svm_linear,784,784,0.9105,0.905,0.90775,0.0038890872965259755,-0.825,Member B (OvO)
+svm_rbf,784,784,0.952,0.9475,0.94975,0.003181980515339427,3.375,Member B (OvO)
