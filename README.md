@@ -16,9 +16,10 @@ ML_group/
 │   ├── data_utils.py                  # Shared data loader & column-major image helper (for A, B, C)
 │   ├── part_b_svm_kernels.py          # Member B: 784-dim Linear SVM vs RBF-SVM experiments & plots
 │   ├── build_part_b_docx.py           # Generates Word report section for Member B
-│   ├── part_a_baseline_eval.py        # [Slot for Member A: 1-NN baseline & cross-model summary]
+│   ├── part_a_baseline_eval.py        # Member A: 1-NN baseline and cross-model evaluation
 │   └── part_c_pca_rbf.py              # [Slot for Member C: PCA (30/60/100/150) + RBF-SVM]
 ├── results/
+│   ├── A/                             # 1-NN results, comparisons, and error analysis
 │   └── part_b/                        # Member B CSV/JSON outputs & 300-DPI figures
 │       ├── summary_metrics.json
 │       ├── summary_table.csv
@@ -50,6 +51,29 @@ ML_group/
    ```bash
    python src/build_part_b_docx.py
    ```
+
+## Member A evaluation
+
+Run from the project root using the checked-in Part B results:
+
+```bash
+python src/part_a_baseline_eval.py
+```
+
+The evaluation writes these files under `results/A`:
+
+- `results.csv` and `predictions.csv` contain the local 1-NN results and predictions in the group exchange format.
+- `comparison.csv` uses the published PA-3 reference for 1-NN and the submitted OvO results for the two SVMs. The delta column is in percentage points.
+- `model_runs.csv` contains per-trial configurations and timing sources in seconds. Use timings from the same machine for direct speed comparisons.
+- `confusion_matrices.csv` and `confusion_pairs.csv` contain individual and pooled counts. The PNGs show pooled matrices and representative errors. `representative_samples.csv` identifies the test image and its nearest 1-NN training image in each example.
+
+When Part C's `results.csv` and `predictions.csv` are available, pass their directory:
+
+```bash
+python src/part_a_baseline_eval.py --part-c-dir path/to/part-c-results
+```
+
+Part C's selected dimension can differ by trial. The full set of dimension-specific results goes into `model_runs.csv`. `--output-dir` lets you write a separate set of generated files.
 
 ## Shared Data Interface (`src/data_utils.py`)
 

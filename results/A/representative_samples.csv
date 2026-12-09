@@ -1,0 +1,7 @@
+case,trial,sample_id,true_label,nearest_train_id,knn1,svm_linear,svm_rbf
+rbf_corrects_knn,1,2829,4,1856,9,4,4
+rbf_corrects_knn,2,1806,9,2883,4,9,9
+knn_correct_rbf_wrong,2,619,3,2719,3,2,2
+knn_correct_rbf_wrong,1,3169,5,1152,5,3,3
+all_wrong,2,513,2,2277,1,1,1
+all_wrong,1,2459,2,1231,6,6,6
