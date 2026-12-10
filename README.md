@@ -14,27 +14,42 @@ ML_group/
 ├── PA-3-courseproject.pdf             # Assignment specification
 ├── src/
 │   ├── data_utils.py                  # Shared data loader & column-major image helper (for A, B, C)
+│   ├── part_a_baseline_eval.py        # Member A: 1-NN baseline and cross-model evaluation
 │   ├── part_b_svm_kernels.py          # Member B: 784-dim Linear SVM vs RBF-SVM experiments & plots
 │   ├── build_part_b_docx.py           # Generates Word report section for Member B
-│   ├── part_a_baseline_eval.py        # Member A: 1-NN baseline and cross-model evaluation
-│   └── part_c_pca_rbf.py              # [Slot for Member C: PCA (30/60/100/150) + RBF-SVM]
+│   ├── part_c_pca_rbf.py              # Member C: PCA (30/60/100/150) + RBF-SVM experiments & plots
+│   └── build_part_c_docx.py           # Generates Word report section for Member C
 ├── results/
-│   ├── A/                             # 1-NN results, comparisons, and error analysis
-│   └── part_b/                        # Member B CSV/JSON outputs & 300-DPI figures
-│       ├── summary_metrics.json
-│       ├── summary_table.csv
-│       ├── linear_svm_cv_results.csv
-│       ├── rbf_svm_cv_results.csv
-│       ├── ova_ablation_results.csv
+│   ├── A/                             # 1-NN results, 4-model comparisons, and error analysis
+│   ├── part_b/                        # Member B CSV/JSON outputs & 300-DPI figures
+│   │   ├── summary_metrics.json
+│   │   ├── summary_table.csv
+│   │   ├── linear_svm_cv_results.csv
+│   │   ├── rbf_svm_cv_results.csv
+│   │   ├── ova_ablation_results.csv
+│   │   ├── per_class_accuracy.csv
+│   │   ├── test_predictions_trial1.csv
+│   │   ├── test_predictions_trial2.csv
+│   │   ├── rbf_784_reference_for_C.json
+│   │   └── figures/
+│   └── part_c/                        # Member C PCA CSV/JSON outputs & 300-DPI figures
+│       ├── results.csv                # Standardized exchange table for Part A integration
+│       ├── predictions.csv            # Per-sample predictions across dims 30/60/100/150
+│       ├── pca_summary_table.csv      # Complete comparison (30/60/100/150 + 784 ref)
+│       ├── pca_rbf_cv_results.csv
+│       ├── pca_explained_variance.csv
 │       ├── per_class_accuracy.csv
-│       ├── test_predictions_trial1.csv
-│       ├── test_predictions_trial2.csv
-│       ├── rbf_784_reference_for_C.json
+│       ├── summary_metrics.json
 │       └── figures/
 └── docs/
-    ├── Part_B_Report_Section_EN.md    # English report section (for Member A's final integration)
-    ├── Part_B_Report_Section_EN.docx  # Formatted Word chapter with embedded tables & figures
-    └── Part_B_Handoff_CN.md           # Chinese team handoff summary for Members A and C
+    ├── Part_B_Report_Section_EN.md    # English report section (Member B)
+    ├── Part_B_Report_Section_EN.docx  # Formatted Word chapter (Member B)
+    ├── Part_B_Handoff_CN.md           # Chinese team handoff summary (Member B)
+    ├── Part_C_Report_Section_EN.md    # English report section (Member C)
+    ├── Part_C_Report_Section_EN.docx  # Formatted Word chapter (Member C)
+    ├── Part_C_Handoff_CN.md           # Chinese team handoff summary (Member C)
+    ├── CS5487_Group_Poster.html       # Integrated print-ready group poster (A + B + C)
+    └── CS5487_Poster_Summary_CN.md    # Chinese poster layout & export guide
 ```
 
 ## Setup & Reproducibility
@@ -50,6 +65,15 @@ ML_group/
 3. Build Member B's formatted Word document (requires outputs from step 2):
    ```bash
    python src/build_part_b_docx.py
+   ```
+4. Run Member C's PCA (30/60/100/150) + RBF-SVM efficiency pipeline and build Word chapter:
+   ```bash
+   python src/part_c_pca_rbf.py
+   python src/build_part_c_docx.py
+   ```
+5. Run Member A's combined 4-model evaluation (integrating Parts A, B, and C):
+   ```bash
+   python src/part_a_baseline_eval.py --part-c-dir results/part_c
    ```
 
 ## Member A evaluation
