@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS5487 Course Project Poster — Handwritten Digit Classification</title>
+  <style>
+    :root {
+      --navy: #163a5f;
+      --navy-dark: #0e2742;
+      --accent: #0f766e;
+      --highlight: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .poster {
+      max-width: 1680px;
+      margin: 0 auto;
+      background: #f8fafc;
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+    header {
+      background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 65%, #1e4e79 100%);
+      color: #ffffff;
+      padding: 20px 28px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .title-block h1 {
+      font-size: 27px;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .title-block p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .kpi-strip {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 126px;
+    }
+    .kpi .val {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fde68a;
+      display: block;
+    }
+    .kpi .lbl {
+      font-size: 11px;
+      color: #e2e8f0;
+      line-height: 1.25;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.08fr;
+      gap: 14px;
+      padding: 16px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .card h2 {
+      font-size: 15.5px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .card p, .card li {
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      margin: 8px 0 4px;
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 6px 5px;
+      text-align: center;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 5px;
+      text-align: center;
+    }
+    td:first-child { text-align: left; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.best-row td {
+      background: #dcfce7;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .fig-box {
+      margin-top: 8px;
+      text-align: center;
+    }
+    .fig-box img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .fig-cap {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+    .callout {
+      background: #ecfdf5;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    .callout strong { color: #065f46; }
+    footer {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 10px 24px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      @page { size: landscape; margin: 6mm; }
+      body { padding: 0; background: #ffffff; }
+      .poster { box-shadow: none; border-width: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <header>
+      <div class="title-block">
+        <h1>Handwritten Digit Classification on <em>digits4000</em>: Feature Representation &amp; Kernel Choice</h1>
+        <p>CS5487 Machine Learning Course Project &nbsp;|&nbsp; Department of Computer Science, City University of Hong Kong &nbsp;|&nbsp; Members A, B &amp; C</p>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi"><span class="val">95.30%</span><span class="lbl">Best Mean Acc<br>(PCA 60 + RBF)</span></div>
+        <div class="kpi"><span class="val">+3.70 pp</span><span class="lbl">Gain over 1-NN<br>(91.60% Baseline)</span></div>
+        <div class="kpi"><span class="val">4.44&times;</span><span class="lbl">Faster Inference<br>(d=60 vs. 784)</span></div>
+        <div class="kpi"><span class="val">~9.2&times;</span><span class="lbl">Faster CV Search<br>(15.2&times; Less SV Mem)</span></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- COLUMN 1: Problem + Part A -->
+      <div class="col">
+        <div class="card">
+          <h2>1. Problem &amp; Zero-Leakage Protocol</h2>
+          <ul>
+            <li><strong>Research Questions:</strong> (1) How much does a nonlinear RBF kernel improve over Linear SVM and 1-NN on 784-dim pixels? (2) Can PCA reduce computational cost without sacrificing—or even while improving—accuracy?</li>
+            <li><strong>Dataset (<code>digits4000</code>):</strong> 4,000 grayscale 28&times;28 MNIST digits (400/class), scaled deterministically to [0, 1]. Evaluated on <strong>2 writer-disjoint trials</strong> (2,000 train / 2,000 test each).</li>
+            <li><strong>Strict Zero-Leakage Selection:</strong> 3-fold stratified CV (<code>random_state=42</code>) inside each training set only; PCA fitted strictly inside each training fold; test sets remain untouched until all hyperparameters are frozen.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>2. Cross-Model Comparison (Part A)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Dim</th>
+                <th>Trial 1</th>
+                <th>Trial 2</th>
+                <th>Mean &plusmn; Std</th>
+                <th>vs. 1-NN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1-NN Baseline (PA-3)</td>
+                <td>784</td>
+                <td>91.35%</td>
+                <td>91.85%</td>
+                <td>91.60% &plusmn; 0.35%</td>
+                <td>0.00 pp</td>
+              </tr>
+              <tr>
+                <td>Linear SVM (OvO)</td>
+                <td>784</td>
+                <td>91.05%</td>
+                <td>90.50%</td>
+                <td>90.78% &plusmn; 0.39%</td>
+                <td>&minus;0.83 pp</td>
+              </tr>
+              <tr>
+                <td>RBF-SVM (OvO)</td>
+                <td>784</td>
+                <td>95.20%</td>
+                <td>94.75%</td>
+                <td>94.98% &plusmn; 0.32%</td>
+                <td>+3.38 pp</td>
+              </tr>
+              <tr class="best-row">
+                <td>PCA + RBF-SVM ★</td>
+                <td>60</td>
+                <td>95.35%</td>
+                <td>95.25%</td>
+                <td>95.30% &plusmn; 0.07%</td>
+                <td>+3.70 pp</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fig-box">
+            <img src="../results/A/confusion_matrices.png" alt="Pooled Confusion Matrices Across Four Models" />
+            <div class="fig-cap">Fig. A1: Pooled confusion matrices (4,000 test samples). Nonlinear RBF &amp; PCA+RBF sharply cut 4&rarr;9, 8&rarr;3/5/1, and 5&rarr;3 confusions.</div>
+          </div>
+          <div class="fig-box">
+            <img src="../results/A/representative_samples.png" alt="Representative Error and Disagreement Samples" />
+            <div class="fig-cap">Fig. A2: Typical cases where RBF corrects 1-NN, 1-NN succeeds over RBF, and extreme distortions where all four models fail.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Part B -->
+      <div class="col">
+        <div class="card">
+          <h2>3. Kernel Comparison on 784-Dim Pixels (Part B)</h2>
+          <ul>
+            <li><strong>Linear SVM lags 1-NN (&minus;0.83 pp):</strong> Global hyperplanes struggle with slanted strokes and multimodal digit loops (90.78%, optimal <em>C</em>=0.03 in both trials).</li>
+            <li><strong>RBF Kernel delivers decisive nonlinear gain (+4.20 pp):</strong> Accuracy jumps to <strong>94.98%</strong> (45.5% relative error reduction over Linear SVM; paired McNemar 198 vs. 30 discordant wins, <em>p</em> = 1.53&times;10<sup>&minus;31</sup>).</li>
+            <li><strong>Robust Interior Optimum:</strong> Both trials identically select <em>C</em>=3, &gamma;=0.03; &gamma; &ge; 0.1 collapses CV accuracy via lookup-table overfitting.</li>
+            <li><strong>Cost Motivation for PCA:</strong> RBF recruits <strong>76.1%</strong> of training samples as support vectors (1,522 vs. 1,008), slowing training 3.09&times; and prediction 4.72&times;.</li>
+          </ul>
+          <div class="fig-box">
+            <img src="../results/part_b/figures/fig2_rbf_svm_cv_heatmaps.png" alt="RBF-SVM 3-Fold CV Heatmaps" />
+            <div class="fig-cap">Fig. B1: 784-dim RBF-SVM 3-fold CV heatmaps. Both trials converge cleanly on (C=3, &gamma;=0.03).</div>
+          </div>
+          <div class="fig-box">
+            <img src="../results/part_b/figures/fig4_kernel_comparison_per_class.png" alt="Per-Class Accuracy Linear vs RBF" />
+            <div class="fig-cap">Fig. B2: Nonlinear RBF yields the largest class gains on curved digits 5 (+11.5 pp), 8 (+11.5 pp), 3 (+5.25 pp), and 2 (+4.25 pp).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: Part C + Conclusions -->
+      <div class="col">
+        <div class="card">
+          <h2>4. PCA Dimensionality &amp; Efficiency Analysis (Part C)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Dim</th>
+                <th>Var</th>
+                <th>Mean Test Acc</th>
+                <th>SVs</th>
+                <th>Pred (s)</th>
+                <th>Speedup</th>
+                <th>CV 1-Core</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>30</td><td>73.9%</td><td>95.05% &plusmn; 0.07%</td><td>1,102</td><td>0.141</td><td>5.39&times;</td><td>66.4 s</td></tr>
+              <tr class="best-row"><td>60 ★</td><td>86.1%</td><td>95.30% &plusmn; 0.07%</td><td>1,308</td><td>0.171</td><td>4.44&times;</td><td>77.6 s</td></tr>
+              <tr><td>100</td><td>92.1%</td><td>95.30% &plusmn; 0.07%</td><td>1,406</td><td>0.202</td><td>3.76&times;</td><td>92.5 s</td></tr>
+              <tr><td>150</td><td>95.4%</td><td>95.28% &plusmn; 0.18%</td><td>1,458</td><td>0.231</td><td>3.29&times;</td><td>123.1 s</td></tr>
+              <tr><td>784 Ref</td><td>100%</td><td>94.98% &plusmn; 0.32%</td><td>1,522</td><td>0.760</td><td>1.00&times;</td><td>715.9 s</td></tr>
+            </tbody>
+          </table>
+          <div class="fig-box">
+            <img src="../results/part_c/figures/fig2_dim_vs_accuracy_and_time.png" alt="Dimension vs Accuracy, Runtime, and Speedup" />
+            <div class="fig-cap">Fig. C1: PCA (30/60/100/150) vs. 784-dim reference on accuracy, same-hardware runtime, and speedup.</div>
+          </div>
+          <div class="fig-box">
+            <img src="../results/part_c/figures/fig4_efficiency_pareto_and_speedup.png" alt="Accuracy-Latency Pareto Frontier and CV Cost" />
+            <div class="fig-cap">Fig. C2: Pareto frontier of inference latency vs. accuracy (left) and single-core CV search cost (right).</div>
+          </div>
+          <div class="callout">
+            <strong>Recommended Operating Point — PCA d = 60:</strong> Independently selected by 3-fold CV in both trials (94.45% / 94.75% CV). Removing high-frequency pixel noise raises test accuracy to <strong>95.30%</strong> (+0.33 pp over 784-dim, 4.5&times; smaller cross-trial std) while cutting inference latency <strong>4.44&times;</strong> (PCA test transform takes only 2.7 ms), CV search time <strong>~9.2&times;</strong>, and SV storage <strong>15.2&times;</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div><strong>Contributions:</strong> Member A — 1-NN baseline, cross-model evaluation &amp; report integration &nbsp;|&nbsp; Member B — 784-dim Linear vs. RBF-SVM &amp; codebase &nbsp;|&nbsp; Member C — PCA (30/60/100/150) efficiency analysis &amp; poster integration</div>
+      <div><strong>Third-Party Code:</strong> LIBSVM (Chang &amp; Lin, 2011) via scikit-learn (Pedregosa et al., 2011)</div>
+    </footer>
+  </div>
+</body>
+</html>
